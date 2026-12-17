@@ -13,7 +13,7 @@ export interface ClienteSimulado {
 export const CLIENTES_SIMULADOR: ClienteSimulado[] = [
   { telefono: "+591 70000101", nombre: "Luis", etiqueta: "Luis" },
   { telefono: "+591 70000102", nombre: "Marco", etiqueta: "Marco" },
-  { telefono: "+591 70000103", nombre: "Andrea", etiqueta: "Cliente nuevo (Andrea)" },
+  { telefono: "+591 70000103", nombre: "Andrea", etiqueta: "Andrea (nueva)" },
 ];
 
 /**

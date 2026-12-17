@@ -460,6 +460,7 @@ export function sembrarTodo(d: DB, realAhora: number) {
   d.transaction(() => {
     for (const t of TABLAS) d.prepare(`DELETE FROM ${t}`).run();
     d.prepare("DELETE FROM meta").run();
+    d.prepare("DELETE FROM acciones_hechas").run();
     d.prepare("DELETE FROM sqlite_sequence").run();
     sembrarDemo(d, realAhora);
     sembrarBetas(d, realAhora);

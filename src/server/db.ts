@@ -104,6 +104,13 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS ix_events_tenant ON events (tenant_id, tipo, creado);
 
+-- Acciones del peluquero ya aplicadas (para reintentos sin duplicar, p. ej. sin señal).
+CREATE TABLE IF NOT EXISTS acciones_hechas (
+  cid TEXT PRIMARY KEY,
+  resultado TEXT NOT NULL DEFAULT '{}',
+  creado INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS meta (
   clave TEXT PRIMARY KEY,
   valor TEXT NOT NULL
