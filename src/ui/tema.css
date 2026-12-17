@@ -1,0 +1,83 @@
+/*
+ * Sistema visual de Capitán Turnos (sección 8 del plan). Lo usan la app y el
+ * video (Remotion). Valores exactos; las dos excepciones están anotadas.
+ */
+
+@theme {
+  /* 8.1 Color */
+  --color-papel: #f5f4f0;
+  --color-superficie: #ffffff;
+  --color-tinta: #0e0e10;
+  --color-tinta-2: #55555c;
+  /* Plan: #8A8A93 (3,1:1 sobre papel). Oscurecido al mínimo que cumple 4,5:1. */
+  --color-tinta-3: #6e6e77;
+  --color-linea: #e4e2dc;
+  --color-sobre-tinta: #ffffff;
+  --color-sobre-tinta-2: #a3a3ad;
+  /* Plan: #16A34A (3,0:1 sobre papel). Mismo verde, el tono que cumple 4,5:1. */
+  --color-sube: #15803d;
+  --color-sube-oscuro: #4ade80;
+  --color-baja: #b45309;
+  --color-peligro: #dc2626;
+
+  /* 8.4 WhatsApp simulado (tema claro) */
+  --color-wa-fondo: #efeae2;
+  --color-wa-verde: #008069;
+  --color-wa-entrante: #ffffff;
+  --color-wa-saliente: #d9fdd3;
+  --color-wa-texto: #111b21;
+  /* Plan: #667781 (4,2:1 sobre la burbuja verde). Apenas más oscuro. */
+  --color-wa-hora: #5e6d75;
+  --color-wa-separador: #e9edef;
+  --color-wa-barra: #f0f2f5;
+  --color-wa-visto: #027eb5;
+
+  /* 8.2 Tipografía */
+  --text-monto: 72px;
+  --text-monto--line-height: 72px;
+  --text-monto--letter-spacing: -0.03em;
+  --text-monto--font-weight: 800;
+  --text-monto-2: 48px;
+  --text-monto-2--line-height: 52px;
+  --text-monto-2--letter-spacing: -0.02em;
+  --text-monto-2--font-weight: 800;
+  --text-titulo: 28px;
+  --text-titulo--line-height: 32px;
+  --text-titulo--font-weight: 700;
+  --text-hora: 20px;
+  --text-hora--line-height: 24px;
+  --text-hora--font-weight: 700;
+  --text-cuerpo: 17px;
+  --text-cuerpo--line-height: 24px;
+  --text-cuerpo--font-weight: 500;
+  --text-etiqueta: 13px;
+  --text-etiqueta--line-height: 16px;
+  --text-etiqueta--letter-spacing: 0.06em;
+  --text-etiqueta--font-weight: 600;
+  --text-boton: 18px;
+  --text-boton--line-height: 24px;
+  --text-boton--font-weight: 700;
+  --text-pie: 12px;
+  --text-pie--line-height: 16px;
+  --text-pie--font-weight: 500;
+
+  /* 8.3 Forma */
+  --radius-tarjeta: 20px;
+  --radius-boton: 16px;
+  --radius-hoja: 24px;
+  --shadow-hoja: 0 8px 32px rgba(14, 14, 16, 0.16);
+
+  /* 10 Movimiento */
+  --ease-capitan: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  /* El acento es de cada local: se define con style={{ "--acento": color }}. */
+  --color-acento: var(--acento, #e11d48);
+  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility numeros {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
