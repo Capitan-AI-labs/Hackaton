@@ -108,9 +108,11 @@ export interface EstadoConv {
   cambiando: number | null;
   /** Horario propuesto en "¿Lo de siempre?". */
   propuesta: number | null;
+  /** Horarios ofrecidos en el último mensaje (para no repetirlos en [Otra hora]). */
+  ofrecidos: number[];
 }
 
-export const ESTADO_INICIAL: EstadoConv = { paso: "libre", hora: null, servicioId: null, cambiando: null, propuesta: null };
+export const ESTADO_INICIAL: EstadoConv = { paso: "libre", hora: null, servicioId: null, cambiando: null, propuesta: null, ofrecidos: [] };
 
 export interface ClienteCtx {
   telefono: string;

@@ -19,7 +19,10 @@ export function normalizar(texto: string): string {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[¿?¡!.,;:"'()*_~👋✅💈💅🦷🙏👍]/gu, " ")
+    // "16.30" y "16h30" → "16:30" (las horas conservan los dos puntos).
+    .replace(/(\d)\s?[.h]\s?(\d{2})\b/g, "$1:$2")
+    .replace(/[¿?¡!.,;"'()*_~👋✅💈💅🦷🙏👍]/gu, " ")
+    .replace(/:(?!\d)|(?<!\d):/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
