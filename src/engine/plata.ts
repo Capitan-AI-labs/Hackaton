@@ -146,7 +146,9 @@ export function calcularPlata(
       detalle: `${capitalizar(DIAS_NOMBRE[ds])} · ${bs(c.monto)} · ${plural(c.cortes)}`,
     });
   }
-  const cifrasSemana = sumar(entre(reservas, zona, lunes, hoy, ahora + 1));
+  // Lo de esta semana cuenta todo lo marcado (también quien llegó antes de su hora);
+  // la semana pasada se corta en el mismo instante para comparar parejo.
+  const cifrasSemana = sumar(entre(reservas, zona, lunes, hoy));
   const anteriorSemana = sumar(entre(reservas, zona, sumarDias(lunes, -7), sumarDias(hoy, -7), semanaPasada));
   const hayAnterior = entre(reservas, zona, sumarDias(lunes, -7), sumarDias(lunes, -1)).some((r) => r.estado === "llego");
   const vistaSemana: Vista = {
@@ -184,7 +186,7 @@ export function calcularPlata(
     numero++;
   }
   void numero;
-  const cifrasMes = sumar(entre(reservas, zona, primero, hoy, ahora + 1));
+  const cifrasMes = sumar(entre(reservas, zona, primero, hoy));
   // Mes pasado, hasta el mismo día del mes.
   const { anio: a2, mes: m2 } = mes === 1 ? { anio: anio - 1, mes: 12 } : { anio, mes: mes - 1 };
   const primeroAnterior = `${a2}-${String(m2).padStart(2, "0")}-01`;

@@ -353,6 +353,7 @@ export function estadoApp(fila: FilaLocal, base?: string): EstadoApp {
     | { id: number }
     | undefined;
   return {
+    epoca: `${fila.id}:${fila.creado}`,
     version: versionDe(fila.id),
     ahora,
     real: Date.now(),

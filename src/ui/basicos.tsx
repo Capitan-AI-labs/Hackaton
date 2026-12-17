@@ -145,6 +145,11 @@ export function BarraPestanas({ activa, onCambio }: { activa: Pestana; onCambio?
   );
 }
 
+/** "Bs 20" nunca se parte en dos líneas. */
+export function juntarMontos(t: string): string {
+  return t.replace(/Bs (?=\d)/g, "Bs\u00A0");
+}
+
 export function Aviso({
   texto,
   accion,
@@ -164,9 +169,9 @@ export function Aviso({
       className={`flex min-h-14 items-center gap-3 rounded-boton bg-tinta pl-4 text-sobre-tinta shadow-hoja ${accion ? "pr-1" : "pr-4"} ${className}`}
       style={style}
     >
-      <span className="min-w-0 flex-1 text-[17px] leading-6 font-medium">{texto}</span>
+      <span className="min-w-0 flex-1 text-[17px] leading-6 font-medium">{typeof texto === "string" ? juntarMontos(texto) : texto}</span>
       {accion && (
-        <button type="button" onClick={onAccion} className="h-12 shrink-0 rounded-[12px] px-4 text-[17px] leading-6 font-bold text-white underline decoration-2 underline-offset-4">
+        <button type="button" onClick={onAccion} className="h-12 shrink-0 rounded-[12px] px-3 text-[17px] leading-6 font-bold text-white underline decoration-2 underline-offset-4">
           {accion}
         </button>
       )}

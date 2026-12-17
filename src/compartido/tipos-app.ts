@@ -23,6 +23,8 @@ export interface LocalVista {
 }
 
 export interface EstadoApp {
+  /** Cambia si el local se vuelve a crear (Reiniciar demo): lo guardado antes ya no vale. */
+  epoca: string;
   /** Crece con cada cambio del local: una respuesta vieja nunca pisa una nueva. */
   version: number;
   /** "Ahora" del local (reloj de demo si corresponde) al armar la respuesta. */

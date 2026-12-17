@@ -39,17 +39,22 @@ export function Barras({
   const ancho = barras.length > 5 ? 32 : 40;
   const elegidaBarra = seleccion != null ? barras[seleccion] : null;
   // Posición horizontal del globo: centrado sobre la barra, sin salirse.
-  const centro = seleccion != null ? ((seleccion + 0.5) / barras.length) * 100 : 50;
+  const sel = seleccion ?? 0;
+  const centro = ((sel + 0.5) / barras.length) * 100;
   return (
     <div className="relative" style={style}>
       <div className="relative h-10">
         {elegidaBarra && (
           <span
             className="numeros absolute top-0 whitespace-nowrap rounded-[10px] bg-tinta px-3 py-2 text-[15px] leading-5 font-semibold text-sobre-tinta"
-            style={{
-              left: `${centro}%`,
-              transform: `translateX(${seleccion === 0 ? "-18%" : seleccion === barras.length - 1 ? "-82%" : "-50%"})`,
-            }}
+            style={
+              // Izquierda: el globo arranca en su barra; derecha: termina en su barra; al medio, centrado.
+              sel <= (barras.length - 1) / 2 - 1
+                ? { left: `${(sel / barras.length) * 100}%` }
+                : sel >= (barras.length - 1) / 2 + 1
+                  ? { right: `${((barras.length - 1 - sel) / barras.length) * 100}%` }
+                  : { left: `${centro}%`, transform: "translateX(-50%)" }
+            }
           >
             {elegidaBarra.detalle}
           </span>
