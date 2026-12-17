@@ -119,7 +119,6 @@ CREATE TABLE IF NOT EXISTS meta (
 
 declare global {
   var __capitanDb: DB | undefined;
-  var __capitanSembrando: boolean | undefined;
 }
 
 export function abrirDb(ruta = RUTA_DB): DB {
@@ -132,22 +131,18 @@ export function abrirDb(ruta = RUTA_DB): DB {
   return d;
 }
 
-/** Conexión única por proceso (sobrevive a recargas en desarrollo). */
+/**
+ * Conexión única por proceso (sobrevive a recargas en desarrollo).
+ * Los datos de ejemplo se siembran al arrancar el servidor (instrumentation.ts),
+ * no aquí: así db.ts no depende de la semilla y no hay ciclos de imports.
+ */
 export function db(): DB {
-  if (!globalThis.__capitanDb) {
-    const d = abrirDb();
-    globalThis.__capitanDb = d;
-    const hay = d.prepare("SELECT COUNT(*) AS n FROM tenants").get() as { n: number };
-    if (hay.n === 0 && !globalThis.__capitanSembrando) {
-      globalThis.__capitanSembrando = true;
-      // Import diferido para evitar ciclos.
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { sembrarTodo } = require("./semilla") as typeof import("./semilla");
-      sembrarTodo(d, Date.now());
-      globalThis.__capitanSembrando = false;
-    }
-  }
+  if (!globalThis.__capitanDb) globalThis.__capitanDb = abrirDb();
   return globalThis.__capitanDb;
+}
+
+export function estaVacia(d: DB): boolean {
+  return (d.prepare("SELECT COUNT(*) AS n FROM tenants").get() as { n: number }).n === 0;
 }
 
 export function leerMeta(d: DB, clave: string): string | null {

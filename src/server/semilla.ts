@@ -15,7 +15,7 @@ import {
 } from "@/engine/tiempo";
 import type { Horario, Rubro } from "@/engine/tipos";
 import { vertical } from "@/engine/verticales";
-import type { DB } from "./db";
+import { estaVacia, type DB } from "./db";
 import { HORARIO_TIPICO, insertarLocal, type FilaLocal } from "./locales";
 import { ahoraDe, HORA_DEMO, reiniciarReloj } from "./reloj";
 
@@ -485,4 +485,11 @@ export function reiniciarDemo(d: DB, realAhora: number) {
     sembrarDemo(d, realAhora);
     sembrarBetas(d, realAhora);
   })();
+}
+
+/** Primer arranque (o base borrada): siembra los datos de ejemplo. */
+export function asegurarDatos(d: DB, realAhora = Date.now()): boolean {
+  if (!estaVacia(d)) return false;
+  sembrarTodo(d, realAhora);
+  return true;
 }
