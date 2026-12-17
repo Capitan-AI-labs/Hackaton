@@ -91,10 +91,10 @@ export default function PaginaUI() {
         </div>
         <BarraPestanas activa="plata" />
       </Seccion>
-      <Seccion titulo="Simulador de WhatsApp" fondo="var(--color-wa-fondo)">
+      <Seccion titulo="Chat simulado" fondo="var(--color-wa-fondo)">
         <ChatEncabezado emoji="💈" nombre="Barbería Juan" />
         <div className="pb-3">
-          <ChipChat aviso>Simulación de WhatsApp · Datos de ejemplo</ChipChat>
+          <ChipChat aviso>Chat simulado · Datos de ejemplo</ChipChat>
           <ChipChat>Hoy</ChipChat>
           <Burbuja direccion="out" hora="15:21">hola</Burbuja>
           <MensajeBot hora="15:21" saliente={{ tipo: "botones", texto: "Barbería Juan 💈\n¿Cuándo vienes?", botones: [{ id: "a", titulo: "Hoy 16:00" }, { id: "b", titulo: "Hoy 17:30" }, { id: "c", titulo: "Otra hora" }] }} deshabilitado elegido="a" />
@@ -107,7 +107,7 @@ export default function PaginaUI() {
         </div>
         <BarraEscritura valor="" sugerencia={'Escribir "hola"'} />
       </Seccion>
-      <Seccion titulo="Lista de WhatsApp" fondo="rgba(14,14,16,0.4)">
+      <Seccion titulo="Lista del chat" fondo="rgba(14,14,16,0.4)">
         <div className="pt-10">
           <HojaListaWA titulo="Ver horarios" elegida="h2" secciones={[{ titulo: "Hoy", filas: [{ id: "h1", titulo: "18:00" }, { id: "h2", titulo: "19:00" }, { id: "h3", titulo: "19:30" }] }, { titulo: "Mañana", filas: [{ id: "h4", titulo: "9:00" }, { id: "h5", titulo: "9:30", descripcion: "Bs 20" }] }]} />
         </div>

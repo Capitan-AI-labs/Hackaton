@@ -2,6 +2,7 @@
 @import "../ui/tema.css";
 
 @source "../ui";
+@source not "../../video";
 
 html {
   -webkit-text-size-adjust: 100%;

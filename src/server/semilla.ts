@@ -17,7 +17,7 @@ import type { Horario, Rubro } from "@/engine/tipos";
 import { vertical } from "@/engine/verticales";
 import type { DB } from "./db";
 import { HORARIO_TIPICO, insertarLocal, type FilaLocal } from "./locales";
-import { HORA_DEMO, reiniciarReloj } from "./reloj";
+import { ahoraDe, HORA_DEMO, reiniciarReloj } from "./reloj";
 
 const Z = ZONA_POR_DEFECTO;
 
@@ -360,7 +360,7 @@ export function sembrarDemo(d: DB, realAhora: number): FilaLocal {
 }
 
 // ---------------------------------------------------------------------------
-// Locales de betas (para /betas). Usan el reloj real.
+// Locales de betas (para /betas). Usan el reloj del demo.
 // ---------------------------------------------------------------------------
 
 interface Beta {
@@ -378,7 +378,7 @@ const BETAS: Beta[] = [
   { nombre: "Barbería El Prado", rubro: "peluqueria", dueno: "Wilson", ultimoUso: 0, botPorDia: 4, tocaLlego: true, noEntendidos: 1 },
   { nombre: "Salón Rosita", rubro: "peluqueria", dueno: "Rosa", ultimoUso: 0, botPorDia: 3, tocaLlego: true, noEntendidos: 0 },
   { nombre: "Uñas Bella", rubro: "unas", dueno: "Bella", ultimoUso: 0, botPorDia: 2, tocaLlego: true, noEntendidos: 2 },
-  { nombre: "Barbería Los Pinos", rubro: "peluqueria", dueno: "Freddy", ultimoUso: 0, botPorDia: 2, tocaLlego: true, noEntendidos: 1 },
+  { nombre: "Barbería Los Pinos", rubro: "peluqueria", dueno: "Freddy", ultimoUso: 4, botPorDia: 2, tocaLlego: true, noEntendidos: 1 },
   { nombre: "Estilo Mía", rubro: "peluqueria", dueno: "Mía", ultimoUso: 2, botPorDia: 2, tocaLlego: true, noEntendidos: 3 },
   { nombre: "Barbería Central", rubro: "peluqueria", dueno: "Edwin", ultimoUso: 3, botPorDia: 1, tocaLlego: true, noEntendidos: 1 },
   { nombre: "Nails Sofi", rubro: "unas", dueno: "Sofía", ultimoUso: 2, botPorDia: 1, tocaLlego: true, noEntendidos: 0 },
@@ -386,8 +386,10 @@ const BETAS: Beta[] = [
   { nombre: "Peluquería Cristal", rubro: "peluqueria", dueno: "Cristina", ultimoUso: 9, botPorDia: 0.3, tocaLlego: true, noEntendidos: 0 },
 ];
 
-export function sembrarBetas(d: DB, realAhora: number) {
+export function sembrarBetas(d: DB, real: number) {
   const r = generador(777);
+  // Los locales de ejemplo viven en el reloj del demo (la misma tarde de las 15:20).
+  const realAhora = ahoraDe(d, { es_demo: 1 }, real);
   const hoy = claveDia(realAhora, Z);
   const medianoche = msDeClaveYHora(hoy, "00:00", Z);
   BETAS.forEach((b, i) => {

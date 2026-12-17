@@ -161,7 +161,7 @@ function anotar(ctx: ContextoDueno, n: string, original: string): ResultadoDueno
     (r) => (ACTIVAS.has(r.estado) || (r.estado === "llego" && r.origen !== "sin_reserva")) && seSolapan(intervalo, r),
   );
   if (choque) return texto(`A las ${hora(inicio, local.zona)} ya tienes a ${choque.nombre ?? "un cliente"}.`);
-  if (ctx.bloqueos.some((b) => seSolapan(intervalo, b))) return texto(`Las ${hora(inicio, local.zona)} están bloqueadas.`);
+  // Un bloqueo es del propio peluquero: si él anota a alguien ahí, manda él.
   const servicio = buscarServicio(m[6] ?? "", local.servicios) ?? [...local.servicios].sort((a, b) => a.orden - b.orden)[0];
   return texto(`Anotado: ${nombre}, ${cuando} · ${servicio.nombre}.`, [
     { tipo: "anotar_reserva", inicio, fin: intervalo.fin, nombre, servicioId: servicio.id, precioBs: servicio.precioBs },

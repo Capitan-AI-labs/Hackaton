@@ -41,6 +41,7 @@ const reducidas: Variants = {
 };
 
 export function subtituloPlata(cortes: number, noVino: number, unidad: string, unidades: string): string {
+  if (cortes === 0 && noVino === 0) return "Todavía no llegó nadie";
   const faltas = noVino === 0 ? "nadie faltó" : noVino === 1 ? "1 no vino" : `${noVino} no vinieron`;
   return `${cantidad(cortes, unidad, unidades)} · ${faltas}`;
 }

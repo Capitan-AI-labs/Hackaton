@@ -4,18 +4,34 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { baseDesde } from "@/server/red";
-import { cargarLocal, estadoApp, NoEncontrado } from "@/server/runtime";
+import { cargarLocal, estadoApp, NoEncontrado, registrarUso } from "@/server/runtime";
 import { AppPeluquero } from "./AppPeluquero";
 
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = { themeColor: "#F5F4F0" };
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
   const { slug } = await params;
+  const { k } = await searchParams;
   try {
     const { fila } = cargarLocal(slug);
-    return { title: fila.nombre, manifest: `/p/${slug}/manifest.webmanifest`, appleWebApp: { capable: true, title: fila.nombre, statusBarStyle: "default" } };
+    const token = typeof k === "string" && k === fila.token_privado ? `?k=${encodeURIComponent(k)}` : "";
+    return {
+      title: fila.nombre,
+      manifest: `/p/${slug}/manifest.webmanifest${token}`,
+      appleWebApp: { capable: true, title: fila.nombre, statusBarStyle: "default" },
+      icons: {
+        icon: [{ url: `/p/${slug}/icono/192`, sizes: "192x192", type: "image/png" }],
+        apple: [{ url: `/p/${slug}/icono/180`, sizes: "180x180", type: "image/png" }],
+      },
+    };
   } catch {
     return { title: "Capitán Turnos" };
   }
@@ -29,7 +45,7 @@ export default async function PaginaApp({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug } = await params;
-  const { k } = await searchParams;
+  const { k, desde } = await searchParams;
   let fila;
   try {
     fila = cargarLocal(slug).fila;
@@ -45,6 +61,8 @@ export default async function PaginaApp({
       </main>
     );
   }
+  // Abrirla desde /betas (para revisar) no cuenta como uso del peluquero.
+  if (desde !== "betas") registrarUso(fila);
   const h = await headers();
   const estado = estadoApp(fila, baseDesde(h.get("host")));
   return <AppPeluquero key={estado.epoca} inicial={estado} slug={slug} token={k} />;

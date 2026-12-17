@@ -14,10 +14,11 @@ import type { Efecto, Entrante, LocalCtx, Reserva, Saliente } from "@/engine/tip
 import { vertical } from "@/engine/verticales";
 import { enviar } from "@/canal/Channel";
 import { SimulatorChannel } from "@/canal/SimulatorChannel";
+import { horarioDe, serviciosDelForm, soloDigitos, type FormAlta } from "@/compartido/alta";
 import type { AccionApp, EstadoApp, EstadoChat, LocalVista, RespuestaAccion } from "@/compartido/tipos-app";
 import { emitir, type EventoBus } from "./bus";
 import { db, type DB } from "./db";
-import type { FilaLocal } from "./locales";
+import { insertarLocal, type FilaLocal } from "./locales";
 import { basePorDefecto } from "./red";
 import { ahoraDe } from "./reloj";
 import {
@@ -511,3 +512,40 @@ export function proximaConTelefono(fila: FilaLocal): Reserva | null {
 }
 
 export { asegurarCliente };
+
+// ---------------------------------------------------------------------------
+// Alta de locales (/alta)
+// ---------------------------------------------------------------------------
+
+/** Crea el local con sus 5 datos. El formulario ya viene validado. */
+export function crearLocal(f: FormAlta): FilaLocal {
+  const d = db();
+  const ahora = Date.now();
+  return d.transaction(() => {
+    const fila = insertarLocal(
+      d,
+      {
+        nombre: f.nombre.trim().replace(/\s+/g, " "),
+        rubro: f.rubro,
+        telefonoDueno: `+591 ${soloDigitos(f.telefono)}`,
+        nombreDueno: f.nombreDueno.trim().replace(/\s+/g, " "),
+        horario: horarioDe(f),
+        duracionMin: f.duracionMin,
+        servicios: serviciosDelForm(f).map((s) => ({ nombre: s.nombre, nombreCorto: s.nombreCorto, precioBs: s.precioBs })),
+        color: f.color,
+      },
+      ahora,
+    );
+    registrarEvento(d, fila.id, "alta", {}, ahora);
+    return fila;
+  })();
+}
+
+/** El peluquero abrió su app: cuenta como uso para /betas (como mucho uno cada 10 minutos). */
+export function registrarUso(fila: FilaLocal) {
+  const d = db();
+  const ahora = ahoraDe(d, fila);
+  const ultimo = (d.prepare("SELECT MAX(creado) AS t FROM events WHERE tenant_id = ? AND tipo = 'uso_dueno'").get(fila.id) as { t: number | null }).t;
+  if (ultimo != null && ahora >= ultimo && ahora - ultimo < 10 * MINUTO) return;
+  registrarEvento(d, fila.id, "uso_dueno", { via: "app" }, ahora);
+}

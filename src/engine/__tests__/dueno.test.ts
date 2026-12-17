@@ -62,6 +62,12 @@ describe("Comandos del peluquero", () => {
     expect(r.efectos.some((e) => e.tipo === "anotar_reserva")).toBe(false);
   });
 
+  it("anota igual en un horario que él mismo bloqueó", () => {
+    const r = responderDueno(t("Luis 16:30"), ctxDueno());
+    expect(primerTexto(r)).toBe("Anotado: Luis, hoy 16:30 · Corte.");
+    expect(r.efectos).toContainEqual({ tipo: "anotar_reserva", inicio: a("16:30"), fin: a("17:00"), nombre: "Luis", servicioId: 1, precioBs: 20 });
+  });
+
   it("cerrado hoy → no ofrece más horarios hoy", () => {
     const r = responderDueno(t("cerrado hoy"), ctxDueno());
     expect(primerTexto(r)).toBe("Listo. Hoy ya no ofrezco más horarios.\nOjo: todavía tienes 2 reservas hoy (17:00 Marco y 18:30 Dani).");

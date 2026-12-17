@@ -16,10 +16,5 @@ export const CLIENTES_SIMULADOR: ClienteSimulado[] = [
   { telefono: "+591 70000103", nombre: "Andrea", etiqueta: "Andrea (nueva)" },
 ];
 
-/**
- * A dónde apunta el QR de cada local. Durante las betas simuladas, al
- * simulador; cuando haya número de WhatsApp real, cambiar a "whatsapp".
- */
-export const QR_DESTINO: "simulador" | "whatsapp" = "simulador";
-/** Número de Capitán para wa.me (solo cuando QR_DESTINO sea "whatsapp"). */
-export const NUMERO_CAPITAN = "59170000000";
+/** Clave de la vista de betas (/betas?k=capitan). */
+export const CLAVE_BETAS = "capitan";

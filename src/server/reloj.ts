@@ -38,9 +38,13 @@ export function leerReloj(d: DB): RelojDemo | null {
   return v ? (JSON.parse(v) as RelojDemo) : null;
 }
 
-/** "Ahora" de un local. Única puerta al reloj para todo el servidor. */
-export function ahoraDe(d: DB, local: { es_demo: number }, realAhora = Date.now()): number {
-  if (!local.es_demo) return realAhora;
+/**
+ * "Ahora" de un local. Única puerta al reloj para todo el servidor.
+ * El local del demo y los de ejemplo (betas) viven en el reloj del demo, así
+ * todo lo que se muestra cuenta la misma tarde a cualquier hora que se abra.
+ */
+export function ahoraDe(d: DB, local: { es_demo: number; es_ejemplo?: number }, realAhora = Date.now()): number {
+  if (!local.es_demo && !local.es_ejemplo) return realAhora;
   const r = leerReloj(d);
   if (!r) return realAhora;
   return r.base + (realAhora - r.epoca);
