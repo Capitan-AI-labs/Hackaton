@@ -1,0 +1,37 @@
+{
+  "name": "capitan-turnos",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "demo": "next build && next start -H 0.0.0.0 -p 3000",
+    "reiniciar": "tsx scripts/reiniciar.ts",
+    "test": "vitest run",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "geist": "^1.10.0",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
