@@ -1,0 +1,33 @@
+/* Tailwind con los tokens de la app. Solo se escanean el video y src/ui. */
+@import "tailwindcss" source(none);
+@import "../../src/ui/tema.css";
+
+@source "./";
+@source "../../src/ui";
+
+:root {
+  /* La app la define con next/font; acá es la Geist cargada en fuente.ts. */
+  --font-geist-sans: "Geist";
+}
+
+html,
+body {
+  margin: 0;
+  background: #0e0e10;
+}
+
+.lienzo {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-tinta);
+}
+
+/* En el video todo se mueve por cuadro: nada se anima solo. */
+*,
+*::before,
+*::after {
+  transition: none !important;
+  animation: none !important;
+  caret-color: transparent;
+}

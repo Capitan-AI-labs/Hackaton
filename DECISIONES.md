@@ -39,6 +39,8 @@ Una línea por decisión. Ante la duda se eligió lo más simple y se siguió (r
 - "No vino" en plural: `2 no vinieron`. Día sin nadie todavía: `Todavía no llegó nadie`.
 - `/demo` suma dos atajos para mostrar (mandar el recordatorio y el resumen del cierre) y un selector "App / Su WhatsApp" en el celular del peluquero.
 - Sonido prendido por defecto; los navegadores lo habilitan recién con el primer toque en la pantalla del peluquero.
+- El aviso de deshacer va en 16 px (no 17) para que `Cliente sin reserva · Bs 120` y `Deshacer` entren en una línea a 360 px. El botón `Deshacer` mide 56 px de alto, el mínimo del plan.
+- En el encabezado, un nombre largo (`Consultorio Dental Norte`) pasa a dos líneas en vez de cortarse con "…".
 
 ## Alta, QR y betas
 - `/alta` pide también el nombre del dueño (lo usa el bot y el resumen de la noche) y valida el celular: 8 dígitos que empiezan con 6 o 7.
@@ -54,4 +56,10 @@ Una línea por decisión. Ante la duda se eligió lo más simple y se siguió (r
 
 ## Videos
 - Proyecto Remotion aparte en `video/`, con su propio `package.json`, que importa los componentes puros de `src/ui/`.
-- Se usa el Chromium que ya trae la máquina (no se descarga otro navegador).
+- Si la máquina ya tiene el Chrome Headless Shell de Playwright, se usa ese; si no (por ejemplo en otra compu), Remotion descarga el suyo la primera vez.
+- V1 recibe el local por props: `nombre` es obligatorio; `rubro`, `color`, `emoji`, `servicios` y `cliente` son opcionales y salen de la misma plantilla de rubro que usa el bot. `dueno` se acepta pero no aparece en pantalla.
+- Los subtítulos `Te reservan por WhatsApp.` y `1 · Reservan por WhatsApp` quedan como los pide el guion. Dentro del chat no aparece ni el nombre ni el logo de WhatsApp.
+- En V2, "3 · Ve su plata" muestra la semana de Mi plata; el resumen de la noche va justo antes.
+- La tabla de betas y la semana de Mi plata del video tienen los mismos números que la app después del guion: Bs 860 y 43 cortes en la semana; `10 locales · 4 al día · 3 flojos · 3 en riesgo`.
+- Render en PNG y color BT.709 (rango limitado), el estándar de video HD, para que el color del local se vea igual en cualquier reproductor. Dos pestañas a la vez, para no frenar la app.
+- Sin audio: la música se agrega después.

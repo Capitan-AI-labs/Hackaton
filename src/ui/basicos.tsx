@@ -100,7 +100,8 @@ export function Encabezado({
 }) {
   return (
     <header className="flex h-14 items-center gap-2 pl-4">
-      <h1 className="min-w-0 truncate text-[17px] leading-6 font-semibold text-tinta">{nombre}</h1>
+      {/* Un nombre largo ("Consultorio Dental Norte") pasa a dos líneas en vez de cortarse. */}
+      <h1 className="line-clamp-2 min-w-0 text-[17px] leading-5 font-semibold text-balance text-tinta">{nombre}</h1>
       {ejemplo && <PildoraEjemplo className="shrink-0" />}
       <div className="ml-auto flex items-center">
         {derecha}
@@ -166,12 +167,13 @@ export function Aviso({
   return (
     <div
       role="status"
-      className={`flex min-h-14 items-center gap-3 rounded-boton bg-tinta pl-4 text-sobre-tinta shadow-hoja ${accion ? "pr-1" : "pr-4"} ${className}`}
+      className={`flex min-h-14 items-center gap-2 rounded-boton bg-tinta pl-4 text-sobre-tinta shadow-hoja ${accion ? "pr-1" : "pr-4"} ${className}`}
       style={style}
     >
-      <span className="min-w-0 flex-1 text-[17px] leading-6 font-medium">{typeof texto === "string" ? juntarMontos(texto) : texto}</span>
+      {/* 16 px y no 17: así "Cliente sin reserva · Bs 120" + Deshacer entran en una línea a 360 px. */}
+      <span className="min-w-0 flex-1 text-[16px] leading-6 font-medium">{typeof texto === "string" ? juntarMontos(texto) : texto}</span>
       {accion && (
-        <button type="button" onClick={onAccion} className="h-12 shrink-0 rounded-[12px] px-3 text-[17px] leading-6 font-bold text-white underline decoration-2 underline-offset-4">
+        <button type="button" onClick={onAccion} className="h-14 shrink-0 rounded-[12px] px-2 text-[17px] leading-6 font-bold text-white underline decoration-2 underline-offset-4">
           {accion}
         </button>
       )}

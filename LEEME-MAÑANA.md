@@ -45,8 +45,8 @@ Con `localhost` en la laptop; en el celular, la IP que muestra `/demo`.
 | 10 | `/betas` con semáforo y resumen | ✅ |
 | 11 | Chat del dueño: `hoy`, `ocupado 1 hora`, `Luis 16:00`, `plata`, `cerrado hoy`, avisos de reserva | ✅ |
 | 12 | Sonido, vibración, sin señal (cola con reintento), ícono instalable, movimiento reducido; probado en 360 × 800 y 390 × 844 | ✅ |
-| 13 | Video V1 "Un toque" | ⏳ escenas y cuadros de revisión hechos; render final en curso |
-| 14 | Video V2 "La máquina" y V1 para "Uñas Carla" | ⏳ en curso |
+| 13 | Video V1 "Un toque": `video/out/un-toque.mp4`; cuadros de revisión mirados uno por uno | ✅ |
+| 14 | Video V2 "La máquina" y V1 para "Uñas Carla": `la-maquina.mp4` y `un-toque-unas-carla.mp4` | ✅ |
 | 15 | Este archivo, `DECISIONES.md` y `capturas/` | ✅ |
 
 Verificado además: el guion completo del pitch dos veces seguidas en desarrollo **y** en producción, sin errores en la consola; contraste revisado con axe en todas las pantallas (0 problemas); nada se desborda en 360 px.
@@ -55,7 +55,8 @@ Verificado además: el guion completo del pitch dos veces seguidas en desarrollo
 
 - **WhatsApp real:** fuera del MVP. `src/canal/WhatsAppCloudChannel.ts` tiene la pieza lista para completar (variables, formato de los mensajes y lo que falta: cuenta de Meta, número y plantillas).
 - **Service worker:** a propósito no hay. Por la IP local (http) el navegador no lo activa y en el demo no conviene una caché vieja. "Agregar a pantalla de inicio" funciona igual, con el nombre y el ícono del local.
-- **Videos:** ver la sección 6.
+- **Video V3** (tomas reales en una peluquería): para después, como dice el plan.
+- **Música de los videos:** salen sin audio; la música se agrega después.
 
 ## 5. Problemas conocidos
 
@@ -68,18 +69,41 @@ Verificado además: el guion completo del pitch dos veces seguidas en desarrollo
 
 ## 6. Videos
 
-Proyecto Remotion aparte en `video/` (su propio `package.json`; usa los mismos componentes que la app).
+Ya están hechos, en `video/out/` (H.264, 30 cuadros por segundo, sin audio):
+
+| Archivo | Qué es | Formato |
+|---|---|---|
+| `un-toque.mp4` | V1 "Un toque", Barbería Juan: para el peluquero y para Estados, Reels o TikTok | Vertical 1080 × 1920, 35 s, 0,9 MB |
+| `la-maquina.mp4` | V2 "La máquina": para el jurado (y plan C del pitch) | Horizontal 1920 × 1080, 60 s, 1,5 MB |
+| `un-toque-unas-carla.mp4` | V1 con otro local: Uñas Carla, rosa, 💅, "turnos" y sus precios | Vertical 1080 × 1920, 35 s |
+
+Los cuadros que se revisaron están en `video/out/revision/`.
+
+**Sacar el V1 de otra peluquería** (tarda ~1 minuto):
+
+1. Copiar `video/props/unas-carla.json` como `video/props/los-andes.json` y cambiar los datos, por ejemplo:
+   `{ "nombre": "Barbería Los Andes", "rubro": "peluqueria", "color": "#0E7490" }`
+2. Correr:
 
 ```bash
 cd video
-npm install
-npm run render:v1      # out/un-toque.mp4
-npm run render:v2      # out/la-maquina.mp4
-npm run render:carla   # out/un-toque-unas-carla.mp4
-npx remotion studio src/index.ts   # para verlos y ajustarlos en el navegador
+npm install          # solo la primera vez
+npx remotion render src/index.ts UnToque out/los-andes.mp4 --props=props/los-andes.json
 ```
 
-Si en `video/out/` no están los MP4, es que el render no llegó a terminar: los comandos de arriba los generan (Remotion descarga su propio navegador la primera vez).
+El video queda en `video/out/los-andes.mp4`. En Mac o Linux también se pueden pasar los datos en la misma línea: `--props='{"nombre":"Barbería Los Andes"}'`.
+
+Solo `nombre` es obligatorio. Lo demás es opcional y, si falta, sale del rubro:
+- `rubro`: `peluqueria`, `unas` o `dentista` (cambia las palabras, el emoji, el color y los servicios).
+- `color`: si es muy claro, se oscurece hasta que el texto blanco encima se lea.
+- `emoji`, `cliente` (el nombre del que reserva).
+- `servicios`: `[{"nombre":"Corte","precio":25},{"nombre":"Barba","precio":15}]`. El bot del video ofrece los 3 primeros.
+
+Los montos del video se calculan solos con esos precios.
+
+**Volver a sacar los tres:** `npm run render` (o `render:v1`, `render:v2`, `render:carla`; ~4 minutos en total). **Revisar sin renderizar:** `npm run stills` (imágenes en `out/revision/`) o `npm run studio -- --port=3100` (el 3000 es de la app). Más detalle en `video/LEEME.md`.
+
+El proyecto de video usa el resto del repo (`src/ui`, `src/engine`): hay que correrlo desde esta carpeta, no copiarlo solo. Remotion es gratis para personas y equipos de hasta 3; una empresa más grande necesita su licencia.
 
 ## 7. Lo primero que hay que probar: el guion del pitch (13.1)
 

@@ -1,0 +1,36 @@
+{
+  "name": "capitan-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Videos de Capitán Turnos (Remotion). Importa los componentes puros de ../src/ui.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:v1": "remotion render src/index.ts UnToque out/un-toque.mp4",
+    "render:v2": "remotion render src/index.ts LaMaquina out/la-maquina.mp4",
+    "render:carla": "remotion render src/index.ts UnToque out/un-toque-unas-carla.mp4 --props=props/unas-carla.json",
+    "render": "npm run render:v1 && npm run render:v2 && npm run render:carla",
+    "stills": "node scripts/stills.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/layout-utils": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/tailwind-v4": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "tailwindcss": "4.3.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@tailwindcss/webpack": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}
